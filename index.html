@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ball</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ball">
+  <meta property="og:url" content="https://losiunnos.github.io/ball/">
+  <meta property="og:image" content="https://losiunnos.github.io/ball/ball2.0.png">
+  <meta name="twitter:card" content="summary_large_image">
+
   <style>
     html, body {
       margin: 0;
@@ -19,6 +26,16 @@
   </style>
 </head>
 <body>
-  <img src="ball2.0.png" alt="Ball 2.0">
+  <img src="ball2.0.png" alt="ball">
+  <script>
+    function goFullscreen() {
+      const page = document.documentElement;
+      if (!document.fullscreenElement && page.requestFullscreen) {
+        page.requestFullscreen().catch(() => {});
+      }
+    }
+    document.addEventListener('click', goFullscreen);
+    document.addEventListener('keydown', goFullscreen);
+  </script>
 </body>
 </html>
