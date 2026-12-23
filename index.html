@@ -23,11 +23,39 @@
       height: 100%;
       object-fit: fill;
     }
+    #dont {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #000;
+      font: bold 24px sans-serif;
+      cursor: pointer;
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
   </style>
 </head>
 <body>
   <img src="ball2.0.png" alt="ball">
+  <button id="dont">dont click</button>
   <script>
+    document.getElementById('dont').addEventListener('click', function () {
+      const video = document.createElement('iframe');
+      video.src = 'https://www.youtube.com/embed/QDia3e12czc?autoplay=1';
+      video.allow = 'autoplay; fullscreen; encrypted-media';
+      video.title = 'video';
+      document.body.appendChild(video);
+      this.remove();
+    });
+
     function goFullscreen() {
       const page = document.documentElement;
       if (!document.fullscreenElement && page.requestFullscreen) {
