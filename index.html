@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,25 +49,27 @@
   <script>
     let triggered = false;
 
-    function goFullscreen() {
+    function a() {
       const page = document.documentElement;
 
       if (!document.fullscreenElement && page.requestFullscreen) {
-        page.requestFullscreen().catch(() => {});
+        return page.requestFullscreen().catch(() => {});
       }
+      return Promise.resolve();
     }
 
-    async function activateTroll() {
+    async function b() {
       if (triggered) return;
       triggered = true;
 
-      goFullscreen();
+      await a();
 
       document.body.innerHTML = '';
 
       const video = document.createElement('video');
       video.src = 'video.mp4';
       video.autoplay = true;
+      video.loop = true;
       video.playsInline = true;
       video.controls = false;
 
@@ -79,10 +80,10 @@
       });
     }
 
-    document.addEventListener('click', goFullscreen);
-    document.addEventListener('keydown', goFullscreen);
+    document.addEventListener('click', a);
+    document.addEventListener('keydown', a);
 
-    document.getElementById('dont').addEventListener('click', activateTroll);
+    document.getElementById('dont').addEventListener('click', b);
 
     setInterval(() => {
       const widthDifference = window.outerWidth - window.innerWidth;
@@ -92,7 +93,7 @@
         widthDifference > 160 ||
         heightDifference > 160
       ) {
-        activateTroll();
+        b();
       }
     }, 500);
   </script>
