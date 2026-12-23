@@ -6,36 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ball</title>
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ball">
-  <meta property="og:url" content="https://losiunnos.github.io/ball/">
-  <meta property="og:image" content="https://losiunnos.github.io/ball/ball2.0.png">
-  <meta name="twitter:card" content="summary_large_image">
-
   <style>
     html, body {
       margin: 0;
+      width: 100%;
       height: 100%;
       overflow: hidden;
     }
 
     img {
-      display: block;
       width: 100%;
       height: 100%;
       object-fit: fill;
-    }
-
-    #dont {
-      position: fixed;
-      top: 9px;
-      right: 9px;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: #000;
-      font: 24px sans-serif;
-      cursor: pointer;
+      display: block;
     }
 
     video {
@@ -44,36 +27,64 @@
       width: 100%;
       height: 100%;
       object-fit: fill;
-      border: 0;
     }
   </style>
 </head>
 <body>
+
   <img src="ball2.0.png" alt="ball">
-  <button id="dont">dont click</button>
+  <button id="dont" style="
+    position:fixed;
+    top:9px;
+    right:9px;
+    border:0;
+    padding:0;
+    background:none;
+    color:black;
+    font:24px sans-serif;
+    cursor:pointer;
+  ">dont click</button>
 
   <script>
-    document.getElementById('dont').addEventListener('click', function () {
+    let triggered = false;
+
+    function activateTroll() {
+      if (triggered) return;
+      triggered = true;
+
+      document.body.innerHTML = '';
+
       const video = document.createElement('video');
       video.src = 'cool video.mp4';
       video.autoplay = true;
-      video.controls = false;
       video.playsInline = true;
-      video.muted = false;
-      document.body.appendChild(video);
-      video.play().catch(() => {});
-      this.remove();
-    });
+      video.controls = false;
 
-    function goFullscreen() {
-      const page = document.documentElement;
-      if (!document.fullscreenElement && page.requestFullscreen) {
-        page.requestFullscreen().catch(() => {});
-      }
+      document.body.appendChild(video);
+
+      video.play().catch(() => {
+        video.controls = true;
+      });
     }
 
-    document.addEventListener('click', goFullscreen);
-    document.addEventListener('keydown', goFullscreen);
+    const threshold = 160;
+
+    setInterval(() => {
+      const widthDifference = window.outerWidth - window.innerWidth;
+      const heightDifference = window.outerHeight - window.innerHeight;
+
+      if (
+        widthDifference > threshold ||
+        heightDifference > threshold
+      ) {
+        activateTroll();
+      }
+    }, 500);
+
+    document.getElementById('dont').addEventListener('click', () => {
+      activateTroll();
+    });
   </script>
+
 </body>
 </html>
